@@ -85,5 +85,7 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 - **Features of the first release** (2026-12-24, the owner), beside tabs, two panes, trash, undo, search and
   preview: servers over SFTP and SMB; archives opened like folders; git state in the list; renaming many files,
   comparing and matching folders, disk usage.
+- **The layout: B "Workbench"** (2026-12-24, the owner): sidebar, two panes, one field to go, find and run. DESIGN.
+- **Both rounds of drawings and app icon 1, "Two panes"** (2026-12-24, the owner). What is not drawn yet: DESIGN.
 
-The layout (A, B or C in `docs/DESIGN.md`) waits for the owner. Open technical points: `docs/ROADMAP.md`.
+Open technical points: `docs/ROADMAP.md`.

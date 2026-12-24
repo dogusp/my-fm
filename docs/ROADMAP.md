@@ -7,10 +7,11 @@ Work is tracked here and nowhere else.
 - [x] Founding decisions: stack, systems, features, way of working (2026-12-24, the owner)
 - [x] Repository prepared: rules, agents, skills, plan (2026-12-24)
 - [x] First round of drawings: three layouts, ten flows, macOS and Windows (2026-12-24)
-- [ ] The owner picks a layout and corrects the flows
-- [ ] Second round: settings, menus, first start, empty and failed states, narrow window, icon view, grid of
-      pictures, properties, trash, drag and drop, high contrast, app icon
-- [ ] M0
+- [x] The owner chose B, Workbench (2026-12-24)
+- [x] Second round drawn: settings, menus, first start, empty and failed states, narrow window, pictures,
+      properties, trash, dragging, high contrast, app icon (2026-12-24)
+- [x] The owner approved the second round and chose icon 1, "Two panes" (2026-12-24)
+- [ ] M0 (started 2026-12-24)
 
 ## Milestones
 
@@ -32,7 +33,6 @@ Work is tracked here and nowhere else.
 
 | Decision | When | Leaning |
 | --- | --- | --- |
-| Layout A, B or C | now, the owner | B |
 | Extract formats beyond zip, tar and 7z | M5 | reading only, where a maintained and free library exists |
 | Packages | before M7 | direct downloads from GitHub first; a Flatpak sandbox conflicts with managing all files |
 
@@ -40,6 +40,4 @@ Work is tracked here and nowhere else.
 
 | What | Needed for |
 | --- | --- |
-| Pick the layout | the second round of drawings, then M1 |
-| Say when building starts | M0 |
 | Say where Windows and macOS builds are tried | until then both stay "not verified" |

@@ -1,20 +1,27 @@
 # my-fm design
 
-Status (2026-12-24): the first round is drawn and **waits for the owner**. Nothing here is approved yet. The
-drawings are on the owner's private design canvas ("my-fm design").
+Status (2026-12-24): the owner chose **B, Workbench**, and approved both rounds of
+screens and **app icon 1, "Two panes"**. The drawings are on the owner's private design canvas ("my-fm design").
 
 ## Directions
 
 | | Idea | For | Against |
 | --- | --- | --- | --- |
 | A Commander | two equal panes edge to edge, places in a menu, the F keys along the foot | most room for names, keys visible at all times, closest to Midnight Commander | no sidebar; the foot is always there; busiest look |
-| **B Workbench** (recommended) | sidebar, two panes as calm cards, one field for going, finding and running | works as a commander and as an ordinary file manager; servers, disks and transfers always in sight | names get less width than in A |
+| **B Workbench** (chosen) | sidebar, two panes as calm cards, one field for going, finding and running | works as a commander and as an ordinary file manager; servers, disks and transfers always in sight | names get less width than in A |
 | C Columns | the path as columns, a large preview, a shelf that holds files on their way | best for looking through folders; the path is always visible | no real second pane; copying goes through the shelf |
 
-## Drawn in B
+## Screens
 
-Transfers; a name that is already taken; Ctrl+K; quick look with Space; search; renaming many; comparing two
-folders; disk usage; connecting to a server; a server that went away; inside an archive; macOS; Windows 11.
+**Approved, first round:** the main window, dark and light; transfers; a name that is already taken; Ctrl+K; quick
+look with Space; search; renaming many; comparing two folders; disk usage; connecting to a server; a server that
+went away; inside an archive; macOS; Windows 11.
+
+**Approved, second round:** a folder of pictures; menus; dragging; trash; properties; a full disk; empty,
+locked, pulled out and vanished folders; first start; settings for appearance, copying and keyboard; high
+contrast; narrow window; the app icon.
+
+**Not drawn yet:** settings for panes and lists, search, servers, git, and About; light versions of the dialogs.
 
 ## Behaviour the drawings promise
 
@@ -25,11 +32,14 @@ folders; disk usage; connecting to a server; a server that went away; inside an 
 - Every finished job says what it left out, and shows it.
 - Search results are files: they can be selected, copied, renamed and dragged.
 - Matching two folders shows each step first; what is newer on the target is left alone until decided.
+- Second round: dragging names the action and the target before the button is let go; an error says what arrived
+  and what did not; the first start asks three things, and both key sets (Commander, like other programs) are
+  complete; a narrow window shows one pane and names the target on the copy button.
 - A server that is gone leaves the last list visible, marked with its time.
 
 ## The look, from my-kde
 
-- No lines. Surfaces differ by tone: window `#323232`, view `#1e1e1e`, menus `#383838`; light `#ececec`,
+- No lines, except in high contrast. Surfaces differ by tone: window `#323232`, view `#1e1e1e`, menus `#383838`; light `#ececec`,
   `#ffffff`, `#fafafa`.
 - One accent, blue at first. A selected row is the accent in full with white text; in the pane that is not
   in use it is grey.
