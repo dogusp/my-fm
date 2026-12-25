@@ -8,7 +8,8 @@ description: The rules for supporting Linux, Windows and macOS in my-fm - where 
 ## Rules
 - One interface per need in `crates/platform`, one file per system. Tests of the interface run on all three.
 - "Supported" means it ran there. Status is kept per system in ROADMAP; an untested one says "not verified".
-- Look behaviour up in the system's documentation or run it. Mark what comes from neither as unknown.
+- Look behaviour up in the system's documentation or source; the main session tries it in the build. Mark what
+  comes from neither as unknown.
 
 ## What differs
 - **Linux**: Wayland first, X11 too; KDE, GNOME and a plain compositor. Names are bytes. Trash follows the

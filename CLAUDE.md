@@ -58,18 +58,40 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
 - **Tests never touch the owner's files.** File operations are tried only in temporary folders and disk images
   made for the test; never in the home folder, the real trash or a mounted disk (`testing` skill).
-- **Test what changed, once.** While writing: the tests of the changed crates or QML files. Before a commit:
-  fmt, clippy and the tests of the changed crates and their dependents. At the end of a milestone: everything,
-  with the long runs. CI runs the whole suite on every push; a red CI comes first.
-- **At most 5 agents at once** (the owner, 2026-12-25, permanent). Every running agent counts: writers,
-  reviewers, searchers, built-in ones and those of a workflow. The sixth waits until one has finished.
-- **Agents write code and may review; the main session puts the work together** (the owner, 2026-12-25). It gives
-  each agent its own files, so that no two write the same one; reads every diff; joins the parts and settles what
-  clashes; runs the checks on the whole; and stages, commits and pushes (with permission). Agents never do these.
+- **Write first, build once** (the owner, 2026-12-25, permanent):
+  1. **Agents only write.** Each writes its whole part: code, docs and complete tests. No agent compiles or runs
+     anything: no `cargo build`, `check`, `clippy`, `test` or `run`. `cargo fmt` is fine. As no compiler tells
+     them, they read the types and signatures they use at their source, and their own diff from start to end.
+  2. **Agents review every part by reading**, also without building. The writer mends what the review finds.
+  3. **Everybody works in the repository itself**: no copies of the code, no patches to join, no second target
+     folder. Each agent has its own area; two parts that need the same file come one after the other. Agents
+     never stage, commit, push, stash, reset or check out. The main session looks through everything.
+  4. **At most 5 agents at the same time**, reviewers, searchers, built-in ones and those of a workflow included.
+     The rest waits in a queue.
+  5. **The build starts only when the owner says so.** When all the code is written and reviewed, the main
+     session says it is ready and waits for their word.
+  6. **The main session builds, once for everything**, in this order:
+     - `cargo check --workspace --all-targets --keep-going --locked`, so that all errors that can be found come
+       in one round. They are mended in bulk, and it is repeated until there are none. Crates that depend on a
+       broken one are only checked in the next round, so new errors there are normal.
+     - `cargo clippy` over the workspace with the same flags; the warnings are mended in bulk.
+     - All tests once, with `--no-fail-fast`. After a mend, only what failed and what the mend touched.
+     - The program itself is run.
+  7. **The main session mends everything that falls in the build itself**, never an agent.
+  8. **Never two cargo runs in the same target folder at once**: the second only waits for the first.
+  9. **Nothing is left out for speed**: no test skipped, weakened or made smaller, no warning silenced without a
+     reason. A cause is mended, not its symptom.
+  10. **"Not built" is said plainly** until the build was green, and "works" is never written before it ran. When
+      the owner asks how far it is: look at the log first, then give the round, the number of errors and what is
+      left.
+  11. **Clean up afterwards**: scratch files and build output that is no longer needed are deleted. Look at
+      anything you did not create before deleting it, and ask the owner if it holds something unexpected.
+- **Code is committed after its build was green**, with the owner's permission as above. CI runs the whole suite
+  on every push; a red CI comes first.
 - **Agents** in `.claude/agents/`: `file-operations`, `remote-files`, `rust-core`, `platform-integration`,
   `qml-ui` (after `ux-designer`), `test-engineer`, `code-reviewer`, `security-reviewer`, `release-engineer`.
-  Independent parts run in parallel, within the limit of 5; reviewers' findings are fixed before a commit. An
-  agent's report is not proof: look at the diff and the screens yourself.
+  Independent parts are written in parallel, within the limit of 5. An agent's report is not proof: look at the
+  diff yourself, and at the screens once it is built.
 - **Skills** in `.claude/skills/`: `file-safety`, `untrusted-files`, `large-folders`, `remote-files`,
   `platforms`, `testing`, `cxx-qt-bridge`, `qml-controls`, `release`. Read the one for your area first.
 - **Synthetic input never goes to the owner's desktop**, only to a private display or a VM.

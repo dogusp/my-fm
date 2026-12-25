@@ -13,6 +13,8 @@ description: How my-fm stays quick with large folders and how speed is measured.
 - Every long task has a cancel token that is checked inside its loops.
 
 ## Measuring
+- Agents write the measuring programs; the main session builds and runs them on the owner's word, one at a time
+  on a quiet machine.
 - Folders made by a script: 1,000, 10,000 and 100,000 entries; deep trees; many pictures.
 - Measured: first rows, all rows, a key press to the changed row, scrolling frames, memory. Cold and warm cache
   are named separately; several runs, median and spread.

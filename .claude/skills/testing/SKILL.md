@@ -1,6 +1,6 @@
 ---
 name: testing
-description: How my-fm is tested and what runs when. Read before claiming anything works and before every commit.
+description: How my-fm is tested and what runs when. Read before writing tests, before the build and before claiming anything works.
 ---
 
 # Testing
@@ -24,10 +24,13 @@ Nothing is done until it ran. Report real results.
 - Mounting images needs rights: done in a VM, a container or CI, not on the owner's running system.
 
 ## What runs when
-- While writing: the tests of what is being changed, once.
-- Before a commit: `cargo fmt --all --check`, clippy with `-D warnings`, and the tests of the changed crates and
-  those that depend on them. A change to `Cargo.toml` or `Cargo.lock` affects all.
-- End of a milestone: everything, 10,000 property cases, long fuzzing, each system and desktop.
+"Write first, build once" in `CLAUDE.md` holds.
+- While writing and reviewing: nothing is compiled or run, except `cargo fmt`. The state is "not built".
+- The build starts on the owner's word, and the main session alone runs it: check, clippy with `-D warnings`, all
+  tests once with `--no-fail-fast`, then the program. Output goes to a log file in the scratch folder.
+- After a mend: only what failed and what the mend touched. A change to `Cargo.toml` or `Cargo.lock` touches all.
+- A failure is mended at its cause. A test that fails now and then has a cause: find it.
+- End of a milestone: also `cargo deny`, 10,000 property cases, long fuzzing, each system and desktop.
 - CI: everything, on every push, on three systems.
 
 ## Running the app
