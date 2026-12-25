@@ -94,7 +94,22 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   diff yourself, and at the screens once it is built.
 - **Skills** in `.claude/skills/`: `file-safety`, `untrusted-files`, `large-folders`, `remote-files`,
   `platforms`, `testing`, `cxx-qt-bridge`, `qml-controls`, `release`. Read the one for your area first.
-- **Synthetic input never goes to the owner's desktop**, only to a private display or a VM.
+- **On the computer's own screen** (the owner, 2026-12-25, permanent):
+  1. Every test that opens the application, and every run to look at it, happens on this computer's real screen,
+     where the owner can watch. No hidden display: no Xvfb, no virtual compositor, no headless browser, no
+     offscreen platform.
+  2. Tests that start a display of their own keep it isolated but visible: a window on the desktop, such as a
+     nested `kwin_wayland` with `--wayland-display` instead of `--virtual`. The switch is
+     `MY_FM_TEST_DISPLAY=window`, always set here. CI has no screen and sets `hidden` (`testing` skill).
+  3. Simulated keys and clicks go only into the test's own window or display, never into the owner's other
+     windows. If that cannot be guaranteed for a test, tell the owner and ask before running it.
+  4. Tests and trial runs use made-up data and folders of their own, never the owner's real accounts, files,
+     passwords or settings.
+  5. Before a run that opens many windows, say about how many there will be and how long it takes. If they
+     disturb each other or the owner, run fewer at the same time; never skip a test for it.
+  6. Looking at it is part of the work: open the changed screens, use them with mouse and keyboard, light and
+     dark, and tell the owner what was seen and where it ran. Close what was opened when done.
+  7. Tests without a window (unit tests, parsers, journal) stay as they are.
 - **`.claude/settings.json` and `.claude/hooks/` run code** on the machine of whoever opens this repository:
   review changes like executable code. Their tests:
   `python3 -I -m unittest discover -s .claude/hooks -p 'test_*.py'`.

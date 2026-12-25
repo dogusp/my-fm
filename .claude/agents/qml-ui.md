@@ -28,4 +28,5 @@ reading and where, and anything left undone; call the code "not built".
 
 ## Done means
 Written whole, with its tests, and read against the approved drawing in dark and light. Report which actions the
-main session has to try in the running program, with keyboard only: shown is not working.
+main session has to try in the running program on the computer's real screen, with the mouse and with the keyboard
+alone, light and dark: shown is not working.

@@ -23,5 +23,7 @@ Find what the change could break and write the tests that would show it. Read th
 - A bug fix starts with the test that shows the bug.
 - Tests are complete: none is left out, weakened or made smaller to save time. No test may pass by chance or
   depend on timing.
-- Report which command runs each test, what it needs (a container, a disk image, a system), and what is not
-  covered and why.
+- A test that opens a window follows `MY_FM_TEST_DISPLAY`: visible on the owner's computer, hidden only in CI. Its
+  simulated input reaches only its own window or display; where that is not certain, say so in the report.
+- Report which command runs each test, what it needs (a container, a disk image, a system), about how many windows
+  it opens and for how long, and what is not covered and why.

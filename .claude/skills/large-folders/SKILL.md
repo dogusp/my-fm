@@ -14,7 +14,7 @@ description: How my-fm stays quick with large folders and how speed is measured.
 
 ## Measuring
 - Agents write the measuring programs; the main session builds and runs them on the owner's word, one at a time
-  on a quiet machine.
+  on a quiet machine. Those that open a window run on the computer's real screen (`testing` skill).
 - Folders made by a script: 1,000, 10,000 and 100,000 entries; deep trees; many pictures.
 - Measured: first rows, all rows, a key press to the changed row, scrolling frames, memory. Cold and warm cache
   are named separately; several runs, median and spread.
