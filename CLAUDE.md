@@ -54,17 +54,22 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 - **Commit and push only with the owner's permission, asked each time.** No attribution trailers.
 - **Never release on your own.** No tag, GitHub release or package until the owner tested the build and says so.
 - **`main` only**: no feature branches, worktrees or agent isolation (`.claude/settings.json` and a hook deny
-  them). Agents share one tree: each stages only its own files by path, reads `git diff --cached`, and never
-  runs `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
+  them). Everyone shares one tree. The main session stages by path and reads `git diff --cached`. Nobody runs
+  `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
 - **Tests never touch the owner's files.** File operations are tried only in temporary folders and disk images
   made for the test; never in the home folder, the real trash or a mounted disk (`testing` skill).
 - **Test what changed, once.** While writing: the tests of the changed crates or QML files. Before a commit:
   fmt, clippy and the tests of the changed crates and their dependents. At the end of a milestone: everything,
   with the long runs. CI runs the whole suite on every push; a red CI comes first.
+- **At most 5 agents at once** (the owner, 2026-12-25, permanent). Every running agent counts: writers,
+  reviewers, searchers, built-in ones and those of a workflow. The sixth waits until one has finished.
+- **Agents write code and may review; the main session puts the work together** (the owner, 2026-12-25). It gives
+  each agent its own files, so that no two write the same one; reads every diff; joins the parts and settles what
+  clashes; runs the checks on the whole; and stages, commits and pushes (with permission). Agents never do these.
 - **Agents** in `.claude/agents/`: `file-operations`, `remote-files`, `rust-core`, `platform-integration`,
   `qml-ui` (after `ux-designer`), `test-engineer`, `code-reviewer`, `security-reviewer`, `release-engineer`.
-  Independent parts run in parallel; reviewers' findings are fixed before a commit. An agent's report is not
-  proof: look at the diff and the screens yourself.
+  Independent parts run in parallel, within the limit of 5; reviewers' findings are fixed before a commit. An
+  agent's report is not proof: look at the diff and the screens yourself.
 - **Skills** in `.claude/skills/`: `file-safety`, `untrusted-files`, `large-folders`, `remote-files`,
   `platforms`, `testing`, `cxx-qt-bridge`, `qml-controls`, `release`. Read the one for your area first.
 - **Synthetic input never goes to the owner's desktop**, only to a private display or a VM.
